@@ -1,0 +1,16 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/donor/profile
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"fullName\": \"Test Donor Updated\",\r
+
+    \  \"phoneNumber\": \"9876543212\",\r
+
+    \  \"location\": \"Test City\"\r
+
+    }"
+order: 2000

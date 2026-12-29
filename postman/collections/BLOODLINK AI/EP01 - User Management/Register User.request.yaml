@@ -1,0 +1,37 @@
+$kind: http-request
+url: http://localhost:8080/api/auth/register
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"fullName\": \"Test Donor\",\r
+
+    \  \"email\": \"epic1234567.test@example.com\",\r
+
+    \  \"phoneNumber\": \"9876543210\",\r
+
+    \  \"password\": \"SafeTestPassword123\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |
+      pm.test("Status code is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
+
+      pm.test("Response body contains expected user details", function () {
+          const jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property("userId");
+          pm.expect(jsonData.fullName).to.eql("Test Donor");
+          pm.expect(jsonData.email).to.eql("epic1234.test@example.com");
+          pm.expect(jsonData.role).to.eql("DONOR");
+          pm.expect(jsonData.accountStatus).to.eql("ACTIVE");
+      });
+    language: text/javascript
+order: 1000

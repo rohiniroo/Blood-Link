@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/auth/verify-contact
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"epic1234567.test@example.com\",\r
+
+    \  \"verificationCode\": \"624342\"\r
+
+    }"
+order: 6000

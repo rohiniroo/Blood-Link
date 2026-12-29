@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/api/donor/availability
+method: PUT
+body:
+  type: json
+  content: "{\r\n  \"available\": true\r\n}"
+order: 4000

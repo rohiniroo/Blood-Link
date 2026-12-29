@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/api/admin/donors/7/blood-group
+method: PUT
+body:
+  type: json
+  content: "{\r\n  \"bloodGroup\": \"O+\"\r\n}"
+order: 3000
